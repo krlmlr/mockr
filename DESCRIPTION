@@ -1,7 +1,7 @@
 Package: mockr
 Title: Mocking in R
-Version: 0.2.2.9026
-Date: 2026-11-27
+Version: 0.2.2.9027
+Date: 2026-12-04
 Authors@R: 
     person("Kirill", "Müller", , "kirill@cynkra.com", role = c("aut", "cre"))
 Description: Provides a means to mock a package function, i.e.,
