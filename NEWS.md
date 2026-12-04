@@ -1,5 +1,12 @@
 <!-- NEWS.md is maintained by https://fledge.cynkra.com, contributors should not edit this file -->
 
+# mockr 0.2.2.9027 (2026-12-04)
+
+## Chore
+
+- Auto-update from GitHub Actions (#123).
+
+
 # mockr 0.2.2.9026 (2026-11-27)
 
 ## Chore
