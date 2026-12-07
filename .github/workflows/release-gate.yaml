@@ -1,0 +1,22 @@
+# Checks that a commit is ready for a CRAN release with the reusable workflow of krlmlr/r-release-actions.
+# It fails on what CRAN requires, reports on what CRAN expects, and keeps one comment on the checklist pull request.
+# Dispatch it by hand on the release branch after a green run of R-CMD-check.yaml on the same commit:
+# `gh workflow run release-gate.yaml --repo krlmlr/mockr --ref <branch>`.
+# Only on krlmlr/mockr: in a fork, the job is skipped.
+on:
+  workflow_dispatch:
+
+name: release-gate
+
+permissions: {}
+
+jobs:
+  gate:
+    if: github.repository == 'krlmlr/mockr'
+    uses: krlmlr/r-release-actions/.github/workflows/release-gate.yaml@main
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: write
+    with:
+      sha: ${{ github.sha }}
