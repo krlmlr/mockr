@@ -34,7 +34,7 @@ If you encounter other problems, please [file an issue](https://github.com/krlml
 
 mockr aims to:
 
-- Provide a drop-in replacement for `testthat::local_mock()` and `testthat::with_mock()`,
+- Provide a drop-in replacement for [`testthat::local_mock()`](https://testthat.r-lib.org/reference/with_mock.html) and [`testthat::with_mock()`](https://testthat.r-lib.org/reference/with_mock.html),
   modeled closely after the original implementation.
 - Temporarily substitute functions in the package under test,
   for testing code that relies on functions that are slow,
