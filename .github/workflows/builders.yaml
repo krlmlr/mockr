@@ -1,6 +1,7 @@
 # Uploads the checked tarball to win-builder and macbuilder with the reusable workflow of krlmlr/r-release-actions,
 # and reports both on the checklist pull request.
-# It builds nothing: it takes the tarball from a green run of R-CMD-check.yaml on the same commit.
+# It builds no package: it takes the tarball from a green run of R-CMD-check.yaml on the same commit.
+# macbuilder receives that file, and win-builder a copy whose version also names the commit.
 # Every upload is started by hand, because each one sends an email:
 # `gh workflow run builders.yaml --repo krlmlr/mockr --ref <branch> [-f queues="R-devel R-release"]`.
 # Only on krlmlr/mockr: in a fork, the job is skipped.

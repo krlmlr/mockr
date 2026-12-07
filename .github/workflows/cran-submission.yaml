@@ -1,6 +1,7 @@
 # Submits the package to CRAN with the reusable workflow of krlmlr/r-release-actions.
 # Its README describes what each job does and what it expects from the package.
 # It builds nothing: it uploads the tarball that a green run of R-CMD-check.yaml on the same commit built, checked and uploaded.
+# Dispatch that run with `-f cran-submission=true`, so that it recompresses the tarball for CRAN.
 # Dispatch it by hand on the release branch:
 # `gh workflow run cran-submission.yaml --repo krlmlr/mockr --ref <branch> [-f dry-run=true]`.
 # Only on krlmlr/mockr: in a fork, the job is skipped.
