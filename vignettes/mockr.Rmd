@@ -83,16 +83,22 @@ A real project will live somewhere in your home directory.
 The `usethis::create_package()` function sets up a package project ready for development.
 The output shows the details of the package created.
 
-```{r work-around-desc-bug-1, echo = FALSE}
+<!--
+The chunks below use `purl = FALSE`.
+They only work inside the demo package, with the working directory set by a knitr hook and files written by bash chunks.
+Neither is available when the extracted R code is run as a script, as `R CMD check --no-build-vignettes` does.
+-->
+
+```{r work-around-desc-bug-1, echo = FALSE, purl = FALSE}
 # Fixed in https://github.com/r-lib/desc/commit/daece0e5816e17a461969489bfdda2d50b4f5fe5, requires desc > 1.4.0
 desc_options <- options(cli.num_colors = 1)
 ```
 
-```{r create-package}
+```{r create-package, purl = FALSE}
 pkg <- usethis::create_package(file.path(tempdir(), "mocktest"))
 ```
 
-```{r work-around-desc-bug-2, echo = FALSE}
+```{r work-around-desc-bug-2, echo = FALSE, purl = FALSE}
 options(desc_options)
 ```
 
@@ -100,7 +106,7 @@ In an interactive RStudio session, a new window opens.
 Users of other environments would change the working directory manually.
 For this demo, we manually set the active project.
 
-```{r set-focus, include = FALSE}
+```{r set-focus, include = FALSE, purl = FALSE}
 wd <- getwd()
 
 knitr::knit_hooks$set(
@@ -118,13 +124,13 @@ knitr::knit_hooks$set(
 knitr::opts_chunk$set(pkg = TRUE)
 ```
 
-```{r pkg-location}
+```{r pkg-location, purl = FALSE}
 usethis::proj_set()
 ```
 
 The infrastructure files and directories that comprise a minimal R package are created:
 
-```{r dir-tree}
+```{r dir-tree, purl = FALSE}
 fs::dir_tree()
 ```
 
@@ -151,7 +157,7 @@ EOF
 
 Loading the package and calling the function gives the error we have seen before:
 
-```{r run-pkg, error = TRUE}
+```{r run-pkg, error = TRUE, purl = FALSE}
 pkgload::load_all()
 work_with_resource_pkg()
 ```
@@ -161,7 +167,7 @@ work_with_resource_pkg()
 We create a test that tests `work_with_resource_pkg()`, mocking `access_resource_pkg()`.
 We need to prefix with the package name, because testthat provides its own `testthat::local_mock()` which is now deprecated.
 
-```{r test}
+```{r test, purl = FALSE}
 usethis::use_testthat()
 ```
 
@@ -181,7 +187,7 @@ EOF
 
 The test succeeds:
 
-```{r error = TRUE}
+```{r error = TRUE, purl = FALSE}
 testthat::test_local(reporter = "location")
 ```
 
@@ -191,7 +197,7 @@ testthat::test_local(reporter = "location")
 mockr is aware of testthat and will work even if executing the tests in the current session.
 This is especially handy if you want to troubleshoot single tests:
 
-```{r test-manually}
+```{r test-manually, purl = FALSE}
 test_that("Can work with resource", {
   mockr::local_mock(access_resource_pkg = function() {
     42
@@ -224,13 +230,13 @@ d6 <- function() {
 EOF
 ```
 
-```{r}
+```{r purl = FALSE}
 pkgload::load_all()
 ```
 
 This allows testing the behavior of `d6()`:
 
-```{r test-runif}
+```{r test-runif, purl = FALSE}
 test_that("d6() works correctly", {
   seq <- c(0.32, 5.4, 5, 2.99)
   my_runif_mock <- function(...) {
