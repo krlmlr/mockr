@@ -32,7 +32,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="index.html">mockr</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.2.2.9025</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.2.2.9027</span>
       </span>
     </div>
 
@@ -87,6 +87,23 @@
 </li>
 </ol>
 <p>If you encounter other problems, please <a href="https://github.com/krlmlr/mockr/issues" class="external-link">file an issue</a>.</p>
+<div class="section level2">
+<h2 id="goals-and-non-goals">Goals and non-goals<a class="anchor" aria-label="anchor" href="#goals-and-non-goals"></a>
+</h2>
+<p>mockr aims to:</p>
+<ul>
+<li>Provide a drop-in replacement for <code><a href="https://testthat.r-lib.org/reference/with_mock.html" class="external-link">testthat::local_mock()</a></code> and <code><a href="https://testthat.r-lib.org/reference/with_mock.html" class="external-link">testthat::with_mock()</a></code>, modeled closely after the original implementation.</li>
+<li>Temporarily substitute functions in the package under test, for testing code that relies on functions that are slow, have unintended side effects or access resources that may not be available when testing.</li>
+<li>Do all of that at the R level, without fiddling with R’s internals, and play well with byte-compiled code.</li>
+<li>Be aware of testthat, so that a <code>test_that()</code> block mocks correctly even when you execute it on its own in the current session.</li>
+</ul>
+<p>It is explicitly not trying to:</p>
+<ul>
+<li>Mock external functions in other packages: this is by design, write a wrapper in your own package and use that wrapper exclusively.</li>
+<li>Substitute implementations of S3 methods: implement a subclass and add new methods only for that subclass instead.</li>
+<li>Support calls to your own functions qualified with <code>your.package::</code> or <code>your.package:::</code>: remove the prefix, your code and tests should run just fine without it.</li>
+</ul>
+</div>
 <div class="section level2">
 <h2 id="example">Example<a class="anchor" aria-label="anchor" href="#example"></a>
 </h2>
