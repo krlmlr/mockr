@@ -4,7 +4,6 @@
 ^README-.*\.png$
 ^codecov\.yml$
 ^_pkgdown\.yml$
-^cran-comments\.md$
 ^\.github$
 ^CODE_OF_CONDUCT\.md$
 ^CRAN-SUBMISSION$
