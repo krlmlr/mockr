@@ -16,3 +16,6 @@ authors:
 
 news:
   cran_dates: false
+
+development:
+  mode: auto
