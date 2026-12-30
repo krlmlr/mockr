@@ -4,7 +4,6 @@
 # macbuilder receives that file, and win-builder a copy whose version also names the commit.
 # Every upload is started by hand, because each one sends an email:
 # `gh workflow run builders.yaml --repo krlmlr/mockr --ref <branch> [-f queues="R-devel R-release"]`.
-# Only on krlmlr/mockr: in a fork, the job is skipped.
 on:
   workflow_dispatch:
     inputs:
@@ -23,7 +22,6 @@ permissions: {}
 
 jobs:
   builders:
-    if: github.repository == 'krlmlr/mockr'
     uses: krlmlr/r-release-actions/.github/workflows/builders.yaml@main
     permissions:
       actions: read

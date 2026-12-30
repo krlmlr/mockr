@@ -4,7 +4,6 @@
 # Dispatch that run with `-f cran-submission=true`, so that it recompresses the tarball for CRAN.
 # Dispatch it by hand on the release branch:
 # `gh workflow run cran-submission.yaml --repo krlmlr/mockr --ref <branch> [-f dry-run=true]`.
-# Only on krlmlr/mockr: in a fork, the job is skipped.
 on:
   workflow_dispatch:
     inputs:
@@ -23,7 +22,6 @@ permissions: {}
 
 jobs:
   submit:
-    if: github.repository == 'krlmlr/mockr'
     uses: krlmlr/r-release-actions/.github/workflows/cran-submission.yaml@main
     permissions:
       actions: read
