@@ -10,6 +10,11 @@ get_mock_env(.parent = parent.frame())
 \item{.parent}{\verb{[environment]}\cr the environment in which to evaluate the expressions, defaults to \code{\link[=parent.frame]{parent.frame()}}.
 Usually doesn't need to be changed.}
 }
+\value{
+An environment, the one in which \code{\link[=with_mock]{with_mock()}} and \code{\link[=local_mock]{local_mock()}} patch functions by default:
+the namespace of the tested or loaded package in testthat,
+and \code{topenv(.parent)} outside testthat or if no such package is found.
+}
 \description{
 Called by default from \code{\link[=with_mock]{with_mock()}} to determine the environment where to update mocked functions.
 This function is exported to help troubleshooting.
