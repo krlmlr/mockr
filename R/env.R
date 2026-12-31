@@ -15,6 +15,10 @@
 #'
 #' @inheritParams with_mock
 #'
+#' @return An environment, the one in which [with_mock()] and [local_mock()] patch functions by default:
+#'   the namespace of the tested or loaded package in testthat,
+#'   and `topenv(.parent)` outside testthat or if no such package is found.
+#'
 #' @export
 get_mock_env <- function(.parent = parent.frame()) {
   top <- topenv(.parent)
