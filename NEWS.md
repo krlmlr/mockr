@@ -1,6 +1,6 @@
 <!-- NEWS.md is maintained by https://fledge.cynkra.com, contributors should not edit this file -->
 
-# mockr 0.2.3 (2026-12-15)
+# mockr 0.2.3 (2027-01-07)
 
 ## Bug fixes
 
